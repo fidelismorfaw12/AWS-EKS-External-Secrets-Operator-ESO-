@@ -1,0 +1,13 @@
+apiVersion: v2
+name: demo-app
+description: Demo application that consumes Kubernetes secrets synced by ESO from AWS Secrets Manager
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+maintainers:
+  - name: platform-team
+keywords:
+  - demo
+  - external-secrets
+  - eso
+home: https://github.com/external-secrets/external-secrets

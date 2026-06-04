@@ -1,0 +1,18 @@
+apiVersion: v2
+name: eso-operator
+description: Helm chart to deploy External Secrets Operator with IRSA on AWS EKS
+type: application
+version: 1.0.0
+appVersion: "0.13.0"
+maintainers:
+  - name: platform-team
+keywords:
+  - external-secrets
+  - eso
+  - aws
+  - secrets-manager
+  - eks
+  - irsa
+home: https://external-secrets.io/
+sources:
+  - https://github.com/external-secrets/external-secrets

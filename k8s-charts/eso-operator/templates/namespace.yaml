@@ -1,0 +1,10 @@
+# -----------------------------------------------------------------------------
+# Namespace for External Secrets Operator
+# -----------------------------------------------------------------------------
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ include "eso-operator.namespace" . }}
+  labels:
+    app.kubernetes.io/name: external-secrets
+    app.kubernetes.io/part-of: {{ .Chart.Name }}

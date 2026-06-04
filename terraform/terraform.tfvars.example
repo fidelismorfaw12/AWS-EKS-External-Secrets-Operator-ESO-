@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# terraform.tfvars – Example variable overrides
+# Copy this file to terraform.tfvars and update values for your environment
+# -----------------------------------------------------------------------------
+
+aws_region   = "us-east-1"
+project_name = "eks-eso-demo"
+environment  = "dev"
+
+# VPC
+vpc_cidr               = "10.0.0.0/16"
+availability_zones      = ["us-east-1a", "us-east-1b", "us-east-1c"]
+private_subnet_cidrs   = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
+public_subnet_cidrs    = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
+single_nat_gateway     = true      # Set to false for production HA
+
+# EKS
+cluster_name                    = "eks-eso-demo"
+cluster_version                 = "1.31"
+cluster_endpoint_public_access  = true     # Set to false for production
+
+# Node Group
+node_group_desired_size   = 2
+node_group_min_size       = 1
+node_group_max_size       = 5
+node_group_instance_types = ["m6i.large"]
+node_group_capacity_type  = "ON_DEMAND"    # Use SPOT for cost savings
+
+# ESO
+eso_namespace           = "external-secrets"
+eso_service_account_name = "external-secrets"
+eso_helm_chart_version   = "0.13.0"
+
+# Secrets Manager
+secrets_prefix = "eks-eso-demo"

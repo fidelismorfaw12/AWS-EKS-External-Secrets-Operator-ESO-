@@ -1,0 +1,54 @@
+# -----------------------------------------------------------------------------
+# values.yaml – ESO Operator Helm Chart
+# -----------------------------------------------------------------------------
+
+# ── External Secrets Operator Helm Chart Settings ─────────────────────────
+# These values are passed to the upstream ESO Helm chart via dependency
+# or via the `helm install` command. When using the umbrella chart approach,
+# these map to the sub-chart values.
+
+eso:
+  # The upstream ESO Helm chart version to install
+  chartVersion: "0.13.0"
+
+  # Namespace where ESO will be deployed
+  namespace: "external-secrets"
+
+  # ── IRSA Configuration ────────────────────────────────────────────────
+  # The IAM Role ARN created by Terraform. This gets annotated onto the
+  # ESO ServiceAccount so pods can assume the role via OIDC.
+  irsaRoleArn: ""
+
+  # ── ESO Controller Settings ───────────────────────────────────────────
+  replicaCount: 1
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+  # Log level: debug, info, warn, error
+  logLevel: info
+
+  # Leader election for HA mode
+  leaderElect: true
+
+  # How often the controller re-syncs all ExternalSecrets
+  # (individual ExternalSecrets have their own refreshInterval)
+  controllerRequeueInterval: 5m
+
+  # ── Webhook Settings ──────────────────────────────────────────────────
+  webhook:
+    enabled: true
+    port: 10250
+
+  # ── Cert Controller Settings ──────────────────────────────────────────
+  certController:
+    enabled: true
+    requeueInterval: 5m
+
+# ── AWS Region ────────────────────────────────────────────────────────────
+awsRegion: "us-east-1"

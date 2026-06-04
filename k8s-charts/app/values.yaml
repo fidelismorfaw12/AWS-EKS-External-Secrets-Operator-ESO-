@@ -1,0 +1,48 @@
+# -----------------------------------------------------------------------------
+# values.yaml – Demo Application Helm Chart
+# -----------------------------------------------------------------------------
+
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  tag: "plain-text"
+  pullPolicy: IfNotPresent
+
+# ── ESO Integration ──────────────────────────────────────────────────────
+# These values configure the ExternalSecret that will sync AWS secrets
+# into the Kubernetes Secret consumed by this application.
+
+eso:
+  enabled: true
+
+  # Reference to the ClusterSecretStore
+  secretStoreRef:
+    name: aws-secretsmanager
+    kind: ClusterSecretStore
+
+  # AWS Secrets Manager secret name to sync
+  awsSecretName: "eks-eso-demo/app-config"
+
+  # Refresh interval for the ExternalSecret
+  refreshInterval: 5m
+
+  # Name of the K8s Secret that ESO will create
+  k8sSecretName: "demo-app-secrets"
+
+# ── Service ──────────────────────────────────────────────────────────────
+service:
+  type: ClusterIP
+  port: 80
+
+# ── Resources ────────────────────────────────────────────────────────────
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+# ── Namespace ────────────────────────────────────────────────────────────
+namespace: demo-app
